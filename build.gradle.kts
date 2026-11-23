@@ -17,7 +17,7 @@ if (!project.findProperty("release").toString().toBoolean()) {
 
 dependencyManagement {
 	imports {
-		mavenBom("org.springframework.boot:spring-boot-dependencies:4.1.2")
+		mavenBom("org.springframework.boot:spring-boot-dependencies:4.2.0")
 	}
 }
 
@@ -28,7 +28,7 @@ dependencies {
 	compileOnly("org.projectlombok:lombok")
 
 	implementation("org.springframework.boot:spring-boot-starter")
-	implementation("org.springframework.boot:spring-boot-amqp")
+	implementation("org.springframework.boot:spring-boot-rabbitmq")
 
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.testcontainers:testcontainers-rabbitmq")
