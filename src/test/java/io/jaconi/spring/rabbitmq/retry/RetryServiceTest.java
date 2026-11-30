@@ -5,12 +5,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.amqp.core.*;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.ContextConfiguration;
 
 import java.io.IOException;
 import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@ContextConfiguration(classes = RetryServiceTest.TestApplication.class)
 class RetryServiceTest extends RabbitMQTest {
 
     @Test
@@ -49,13 +51,12 @@ class RetryServiceTest extends RabbitMQTest {
         assertThat(msg).isEqualTo(payload);
     }
 
-    @SuppressWarnings("unused")
     public static class TestApplication extends RabbitMQTestApplication {
 
         @Autowired
-        @SuppressWarnings("unused")
         private RetryService retryService;
 
+        @SuppressWarnings("unused")
         @RabbitListener(queues = QUEUE)
         public void handle(Message message, Channel channel) throws IOException {
             retryService.retryMessage(message);

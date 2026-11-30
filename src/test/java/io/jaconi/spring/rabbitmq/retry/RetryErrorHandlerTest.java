@@ -3,11 +3,13 @@ package io.jaconi.spring.rabbitmq.retry;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.test.context.ContextConfiguration;
 
 import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@ContextConfiguration(classes = RetryErrorHandlerTest.TestApplication.class)
 class RetryErrorHandlerTest extends RabbitMQTest {
 
     @Test
@@ -46,9 +48,9 @@ class RetryErrorHandlerTest extends RabbitMQTest {
         assertThat(msg).isEqualTo(payload);
     }
 
-    @SuppressWarnings("unused")
     public static class TestApplication extends RabbitMQTest.RabbitMQTestApplication {
 
+        @SuppressWarnings("unused")
         @RabbitListener(queues = QUEUE)
         public void handle(Message message) {
             throw new RetryMessagesException(message);
