@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "io.jaconi"
-version = "1.2.37"
+version = "1.2.38"
 
 if (!project.findProperty("release").toString().toBoolean()) {
 	project.version = "${project.version}-SNAPSHOT"

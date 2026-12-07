@@ -1,3 +1,5 @@
+## [1.2.38](https://github.com/jaconi-io/spring-rabbitmq-retry/compare/v1.2.37...v1.2.38) (2026-12-07)
+
 ## [1.2.37](https://github.com/jaconi-io/spring-rabbitmq-retry/compare/v1.2.36...v1.2.37) (2026-11-30)
 
 ## [1.2.36](https://github.com/jaconi-io/spring-rabbitmq-retry/compare/v1.2.35...v1.2.36) (2026-11-30)
